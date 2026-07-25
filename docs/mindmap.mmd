@@ -1,0 +1,32 @@
+graph TD
+    IN[/"Inbound email<br/>flytbase.com contact form"/] --> S0["Stage 0<br/>Lead Parser + Gatekeeper"]
+    S0 --> GK{"Persona?<br/>buyer / partner / junk"}
+    GK -->|junk: student, recruiter, spam| STOP["🛑 Pipeline stops<br/>(mirrors team's screening)"]
+    GK -->|buyer or partner| S1["Stage 1<br/>SCUBA Qualifier<br/>Scale · Clarity · Urgency · Budget · Authority<br/>(FlytBase's own framework)"]
+    S0 -->|"lead context JSON<br/>company · referral · use case · region · persona"| S1
+    S0 --> S2["Stage 2<br/>Account Researcher"]
+    S2 --> T[("Tavily search ×4<br/>filings · investor letters · news · org")]
+    S1 --> S3["Stage 3<br/>Email Sequencer<br/>3 emails target the missing SCUBA data"]
+    S2 --> S3
+    S0 --> S4["Stage 4<br/>Case-Study Matcher"]
+    S4 --> D{"sitemap.xml<br/>reachable?"}
+    D -->|yes| C1["Crawl case-study URLs<br/>from live sitemap"]
+    D -->|no| C2["site:flytbase.com<br/>search fallback"]
+    S4 --> C3["Referral-source site search<br/>(always on → dynamic detection)"]
+    S0 --> S5["Stage 5<br/>GTM Recommender<br/>Direct AE vs Partner-led"]
+    S5 --> P1["Partner pages crawl"]
+    S1 --> S6["Stage 6<br/>AE Dossier Compiler"]
+    S2 --> S6
+    S3 --> S6
+    S4 --> S6
+    S5 --> S6
+    S6 --> O1[/"ae_handoff.md"/]
+    S6 --> O2[/"full_report.md"/]
+    S6 --> K[("last_run.json<br/>instant demo cache")]
+    G["Groq LLM — one focused call per agent<br/>retries + model auto-fallback"] -.-> S0
+    G -.-> S1
+    G -.-> S2
+    G -.-> S3
+    G -.-> S4
+    G -.-> S5
+    G -.-> S6
