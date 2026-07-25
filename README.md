@@ -155,7 +155,7 @@ flytbase-bdr-final/
 
 <div align="center">
 
-**Built by Abhishek Gorane** · COEP Technological University, Pune
-*One day · one email in · one dossier out* 🚁
+**Built by Abhishek Kale** · COEP Technological University, Pune
+*One day
 
 </div>
